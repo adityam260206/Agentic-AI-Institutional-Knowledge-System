@@ -185,7 +185,7 @@ These figures come from the EduMind paper. They were measured on the team's syst
 
 | Mode | Precision@5 | Recall@5 | MRR |
 |---|---|---|---|
-| Dense | 0.680 | 0.149 | 0.833 |
+| Dense | 0.680 | 0.149 | **0.833** |
 | Hybrid | **0.710** | **0.158** | 0.827 |
 | Hybrid + reranker | 0.620 | 0.143 | 0.733 |
 
