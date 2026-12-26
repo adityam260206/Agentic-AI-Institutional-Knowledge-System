@@ -10,7 +10,7 @@ Staff and students ask things like *"What is the re-evaluation deadline?"* or *"
 - **Agentic control flow.** A LangGraph agent plans, validates context, scores confidence and retries once through a reflection step.
 - **Tests.** 13 test modules with about 550 test functions.
 
-> Built during my internship at SP-TBI (Jun–Jul 2026). A research manuscript on the system design and retrieval evaluation is in preparation.
+> Built during my internship at SP-TBI (Jun–Jul 2026). The team's paper on the system, *EduMind*, was published at IOAISRC 2026: [10.5281/zenodo.25409488](https://doi.org/10.5281/zenodo.25409488). See [Publication](#publication).
 
 ---
 
@@ -177,7 +177,19 @@ It reports Precision@K, Recall@K, MRR, Hit@1, Hit@3, and mean and p95 latency.
 python scripts/evaluate_retrieval.py --k 5
 ```
 
-**Limitation:** there are no human relevance labels yet. A result counts as relevant if it comes from the query's target department. That penalises correct answers from other departments, so treat the numbers as directional. Building a small hand-labelled set is the next step for the manuscript.
+**Limitation:** there are no human relevance labels yet. A result counts as relevant if it comes from the query's target department. That penalises correct answers from other departments, so treat the numbers as directional. Building a small hand-labelled set is the next step.
+
+### Published results
+
+These figures come from the EduMind paper. They were measured on the team's system ([sop-rag-render](https://github.com/AnupNerurkar/sop-rag-render)) with 21 documents (634 chunks) and 20 retrieval queries, so a run of this repository on other documents will differ.
+
+| Mode | Precision@5 | Recall@5 | MRR |
+|---|---|---|---|
+| Dense | 0.680 | 0.149 | 0.833 |
+| Hybrid | **0.710** | **0.158** | 0.827 |
+| Hybrid + reranker | 0.620 | 0.143 | 0.733 |
+
+In a separate 46-question test, 73.9% of answers were fully correct, 60.9% were fully grounded, and all four out-of-scope questions were declined.
 
 ## Tests
 
@@ -208,11 +220,17 @@ tests/          pytest suite
 - **Access levels are inferred from document text.** Unmarked documents default to Public. A production deployment would need explicit, reviewed access metadata.
 - **`JWT_SECRET_KEY` has an insecure fallback** in `backend/auth.py` for local development. Always set it; Docker Compose refuses to start without it.
 - **Streamlit isn't in `requirements.txt`** (it's only needed for `frontend/ui.py`).
-- **No corpus, screenshots or published benchmark numbers yet.** See Evaluation.
+- **No corpus or screenshots are included.** The institutional documents are confidential.
 
 ## Tech stack
 
 Python · LangGraph · Sentence Transformers (BGE) · rank-bm25 · ChromaDB · Ollama (Qwen3:8B) · FastAPI · SQLAlchemy · SQLite · PyJWT · passlib/bcrypt · pytest
+
+## Publication
+
+A. Nerurkar, J. Thakar, A. Malekar, N. Alwala, P. Panchal, K. Talele, and S. Mehta, "EduMind: A Role-Aware Agentic Retrieval-Augmented Assistant for Institutional SOPs, Policies, and Circulars in Engineering Colleges," *International Online AI Scientific & Research Conference (IOAISRC 2026)*, online, 5–7 December 2026. DOI: [10.5281/zenodo.25409488](https://doi.org/10.5281/zenodo.25409488)
+
+EduMind was a team project. The team's source code is at [AnupNerurkar/sop-rag-render](https://github.com/AnupNerurkar/sop-rag-render).
 
 ## Author
 
